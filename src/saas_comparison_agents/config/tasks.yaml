@@ -1,0 +1,97 @@
+# ============================================================
+# Task Definitions — CrewAI MCP SaaS Comparison Agents
+# ============================================================
+# Tasks are executed sequentially: research → sentiment → article.
+# Each task builds on the context of previous tasks.
+
+research_software_profiles:
+  description: >
+    Research and compile detailed profiles for both {software_a} and
+    {software_b}. For each software, gather the following data points
+    using your MCP tools:
+
+    1. **Company Overview**: founding year, headquarters, employee count
+    2. **Product Features**: core features, unique differentiators
+    3. **Pricing**: all pricing tiers with prices and feature breakdowns
+    4. **Tech Stack**: technologies used to build the product
+    5. **Funding**: total funding raised, last funding round
+    6. **Web Traffic**: global rank, monthly visits, top markets
+    7. **Integrations**: key integrations and ecosystem
+
+    CRITICAL: Use your MCP tools to get REAL data. Do NOT fabricate any
+    numbers. If data is not available from a tool, explicitly state
+    "Data not available via [tool_name]".
+
+    Structure your output as two clearly separated profiles.
+  expected_output: >
+    Two comprehensive software profiles in structured format, one for
+    {software_a} and one for {software_b}. Each profile must include
+    all 7 data categories listed above with source attribution
+    (which MCP tool provided each data point).
+  agent: market_researcher
+
+analyze_user_sentiment:
+  description: >
+    Analyze real user sentiment for both {software_a} and {software_b}
+    across multiple platforms. Use your MCP tools to search:
+
+    1. **X/Twitter**: Recent tweets mentioning each software
+    2. **Hacker News**: Discussion threads about each software
+    3. **Reddit & Forums**: Community discussions via semantic search
+
+    For each software, produce:
+    - Total number of mentions/discussions analyzed
+    - Sentiment breakdown (positive %, negative %, neutral %)
+    - Top 5 complaints (categorized by theme)
+    - Top 5 praises (categorized by theme)
+    - At least 5 verbatim user quotes (with platform attribution)
+
+    Focus on recurring themes. A single angry tweet is noise;
+    hundreds of complaints about the same issue is a signal.
+  expected_output: >
+    A structured sentiment report for each software containing:
+    quantified sentiment ratios, categorized complaints and praises,
+    and verbatim user quotes with source attribution. The report
+    should enable a reader to understand the real-world user
+    experience beyond marketing materials.
+  agent: sentiment_analyst
+  context:
+    - research_software_profiles
+
+write_comparison_article:
+  description: >
+    Using ALL the research data and sentiment analysis from the previous
+    phases, write a comprehensive 2500-word SEO-optimized comparison
+    article. Use your SEO tools to research the target keyword first.
+
+    **Article Structure (mandatory):**
+
+    1. **Title**: "{software_a} vs {software_b}: The Data-Driven Guide [{year}]"
+    2. **TL;DR Summary**: Quick comparison table (5-7 key dimensions)
+    3. **Introduction**: Hook with a compelling stat from the research
+    4. **Company Overview**: Side-by-side company comparison
+    5. **Feature Comparison**: Detailed comparison table
+    6. **Pricing Breakdown**: Tier-by-tier comparison
+    7. **What Real Users Say**: Sentiment analysis with direct quotes
+       (e.g., "We analyzed 450 Reddit threads and the #1 complaint
+       about {software_a} is customer support response time")
+    8. **Tech Stack & Integrations**: Technical comparison
+    9. **Who Should Choose What**: Clear recommendation matrix
+    10. **FAQ**: 5 common questions with concise answers
+    11. **Methodology**: Brief note on data sources (MCP servers used)
+
+    **SEO Requirements:**
+    - Primary keyword in title, first paragraph, and 2+ H2 headings
+    - Natural keyword density (1-2%)
+    - Clear H2/H3 heading hierarchy
+    - Comparison tables for featured snippets
+    - FAQ section for People Also Ask
+  expected_output: >
+    A complete, publish-ready markdown article of approximately 2500 words
+    with proper heading hierarchy (H2/H3), comparison tables, blockquoted
+    user testimonials, a clear verdict with reasoning, and FAQ section.
+    The article must feel authoritative and data-backed, not generic.
+  agent: seo_copywriter
+  context:
+    - research_software_profiles
+    - analyze_user_sentiment

@@ -1,0 +1,62 @@
+# ============================================================
+# MCP Server Registry — Vinkius Edge
+# ============================================================
+# Each MCP server runs on Vinkius AI Gateway and exposes an SSE endpoint.
+# The URL contains a unique authentication token per deployment.
+#
+# URL format: https://edge.vinkius.com/<token>/mcp
+#
+# Tokens are stored as environment variables in .env
+# Get your MCP servers at: https://vinkius.com
+
+# -----------------------------------------------
+# Agent 1 — Market Researcher
+# -----------------------------------------------
+research:
+  - name: crunchbase-mcp
+    env_var: VINKIUS_CRUNCHBASE_MCP_URL
+    description: "Company data: funding rounds, valuation, headcount, investors"
+
+  - name: similarweb-analytics-mcp
+    env_var: VINKIUS_SIMILARWEB_MCP_URL
+    description: "Web traffic analytics: ranking, monthly visits, market share"
+
+  - name: product-hunt-mcp
+    env_var: VINKIUS_PRODUCTHUNT_MCP_URL
+    description: "Product launches, upvotes, community positioning"
+
+  - name: builtwith-tech-lookup-mcp
+    env_var: VINKIUS_BUILTWITH_MCP_URL
+    description: "Technology stack detection for any website"
+
+  - name: firecrawl-mcp
+    env_var: VINKIUS_FIRECRAWL_MCP_URL
+    description: "Web scraping: pricing pages, feature lists, documentation"
+
+# -----------------------------------------------
+# Agent 2 — Sentiment Analyst
+# -----------------------------------------------
+sentiment:
+  - name: x-twitter-mcp
+    env_var: VINKIUS_TWITTER_MCP_URL
+    description: "X/Twitter mentions, sentiment, trending discussions"
+
+  - name: hacker-news-mcp
+    env_var: VINKIUS_HACKERNEWS_MCP_URL
+    description: "Hacker News threads, comments, technical discussions"
+
+  - name: exa-ai-mcp
+    env_var: VINKIUS_EXA_MCP_URL
+    description: "Semantic search across Reddit, forums, and the web"
+
+# -----------------------------------------------
+# Agent 3 — SEO Strategist & Copywriter
+# -----------------------------------------------
+seo:
+  - name: semrush-mcp
+    env_var: VINKIUS_SEMRUSH_MCP_URL
+    description: "Keyword research: difficulty, volume, SERP analysis"
+
+  - name: serpapi-mcp
+    env_var: VINKIUS_SERPAPI_MCP_URL
+    description: "Live SERP scraping: featured snippets, competitors, PAA"

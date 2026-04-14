@@ -1,0 +1,77 @@
+{# ============================================================ #}
+{# Article Template — CrewAI MCP SaaS Comparison Agents         #}
+{# ============================================================ #}
+{# This Jinja2 template structures the final comparison article #}
+{# with SEO-optimized headings and schema markup.               #}
+{# ============================================================ #}
+---
+title: "{{ software_a }} vs {{ software_b }}: The Data-Driven Comparison Guide [{{ year }}]"
+description: "Comprehensive comparison of {{ software_a }} vs {{ software_b }} based on real user data, pricing analysis, and sentiment from {{ total_mentions }}+ community mentions."
+keywords: "{{ software_a }} vs {{ software_b }}, {{ software_a }} alternative, {{ software_b }} alternative, best {{ category }} software"
+author: "AI Research Team (CrewAI + Vinkius MCP)"
+date: "{{ generated_date }}"
+---
+
+# {{ software_a }} vs {{ software_b }}: The Data-Driven Comparison Guide [{{ year }}]
+
+> **Last updated:** {{ generated_date }} · **Data sources:** {{ mcp_count }} MCP servers · **Mentions analyzed:** {{ total_mentions }}+
+
+## TL;DR — Quick Comparison
+
+| Dimension | {{ software_a }} | {{ software_b }} |
+|---|---|---|
+{% for row in tldr_rows %}
+| {{ row.dimension }} | {{ row.value_a }} | {{ row.value_b }} |
+{% endfor %}
+
+---
+
+## Introduction
+
+{{ introduction }}
+
+## Company Overview
+
+{{ company_overview }}
+
+## Feature Comparison
+
+{{ feature_comparison }}
+
+## Pricing Breakdown
+
+{{ pricing_breakdown }}
+
+## What Real Users Say
+
+{{ sentiment_section }}
+
+## Tech Stack & Integrations
+
+{{ tech_section }}
+
+## Who Should Choose What
+
+{{ verdict_section }}
+
+## Frequently Asked Questions
+
+{% for faq in faqs %}
+### {{ faq.question }}
+
+{{ faq.answer }}
+
+{% endfor %}
+
+---
+
+## Methodology
+
+This comparison was generated using [CrewAI MCP SaaS Comparison Agents](https://github.com/vinkius-labs/crewai-mcp-saas-comparison-agents), an open-source multi-agent system that connects to {{ mcp_count }} real-time data sources via the Model Context Protocol (MCP).
+
+**Data sources used:**
+{% for source in data_sources %}
+- {{ source }}
+{% endfor %}
+
+**Powered by:** [Vinkius AI Gateway](https://vinkius.com) · Google Gemini · CrewAI
